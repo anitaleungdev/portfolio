@@ -1,0 +1,72 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, categories, year, outcomes } = project.data;
+---
+
+<a class="card" href={url(`/projects/${project.id}/`)}>
+  <div class="tags">
+    {categories.map((c) => <span class="tag">{c}</span>)}
+  </div>
+  <h3>{title}</h3>
+  <p class="summary">{summary}</p>
+  {outcomes[0] && <p class="outcome">{outcomes[0]}</p>}
+  <span class="meta">{year} · Read case study →</span>
+</a>
+
+<style>
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.15s ease;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  h3 {
+    margin: 4px 0 0;
+  }
+  .summary {
+    color: var(--muted);
+    margin: 0;
+  }
+  .outcome {
+    margin: 0;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+  }
+  .meta {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card {
+      transition: none;
+    }
+  }
+</style>

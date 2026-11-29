@@ -1,0 +1,126 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { title, summary, categories, role, year, tools, outcomes } = project.data;
+const { Content } = await render(project);
+---
+
+<Base title={title} description={summary}>
+  <article class="section">
+    <div class="container narrow">
+      <a class="back" href={url('/projects/')}>← All projects</a>
+      <div class="tags">
+        {categories.map((c) => <span class="tag">{c}</span>)}
+      </div>
+      <h1>{title}</h1>
+      <p class="lead">{summary}</p>
+
+      <dl class="facts">
+        <div><dt>Role</dt><dd>{role}</dd></div>
+        <div><dt>Year</dt><dd>{year}</dd></div>
+        {tools.length > 0 && <div><dt>Tools</dt><dd>{tools.join(', ')}</dd></div>}
+      </dl>
+
+      {
+        outcomes.length > 0 && (
+          <div class="outcomes">
+            <h2>Results at a glance</h2>
+            <ul>
+              {outcomes.map((o) => (
+                <li>{o}</li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .narrow {
+    max-width: 760px;
+  }
+  .back {
+    display: inline-block;
+    margin-bottom: 24px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+  }
+  .facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    margin: 32px 0;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  dt {
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  dd {
+    margin: 2px 0 0;
+    font-weight: 500;
+  }
+  .outcomes {
+    background: var(--accent-soft);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 40px;
+  }
+  .outcomes h2 {
+    font-size: 1.2rem;
+  }
+  .outcomes ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .prose :global(h2) {
+    font-size: 1.5rem;
+    margin-top: 1.8em;
+  }
+  .prose :global(blockquote) {
+    margin: 0 0 1.5em;
+    padding: 12px 18px;
+    border-left: 3px solid var(--accent);
+    background: var(--surface-2);
+    border-radius: 0 8px 8px 0;
+    color: var(--muted);
+  }
+  .prose :global(blockquote p) {
+    margin: 0;
+  }
+  .prose :global(li) {
+    margin-bottom: 0.4em;
+  }
+</style>

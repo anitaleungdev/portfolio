@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+
+const projects = (await getCollection('projects', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<Base title="Projects" description="Case studies in AI automation, workflow improvement, training, change management and communications.">
+  <section class="section">
+    <div class="container">
+      <span class="eyebrow">All work</span>
+      <h1>Projects</h1>
+      <p class="lead">Case studies in AI automation, workflow improvement, training, change management and communications.</p>
+      <div class="grid">
+        {projects.map((p) => <ProjectCard project={p} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+    margin-top: 36px;
+  }
+</style>
