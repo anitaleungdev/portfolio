@@ -6,16 +6,20 @@ const links = [
   { href: url('/#work'), label: 'Work' },
   { href: url('/#focus'), label: 'What I do' },
   { href: url('/#experience'), label: 'Experience' },
-  { href: url('/#contact'), label: 'Contact' },
 ];
+const [first, ...rest] = site.name.split(' ');
 ---
 
 <header class="header">
   <div class="container inner">
-    <a class="brand" href={url('/')}>{site.name}</a>
+    <a class="brand" href={url('/')} aria-label={`${site.name}, home`}>
+      <span>{first}</span>
+      <span>{rest.join(' ')}</span>
+    </a>
     <nav aria-label="Main">
       <ul>
-        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+        {links.map((l) => <li class="plain"><a href={l.href}>{l.label}</a></li>)}
+        <li><a class="arrow-link" href={url('/#contact')}>Get in touch</a></li>
       </ul>
     </nav>
   </div>
@@ -26,50 +30,51 @@ const links = [
     position: sticky;
     top: 0;
     z-index: 10;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
+    background: color-mix(in srgb, var(--paper) 90%, transparent);
+    backdrop-filter: blur(12px);
+    color: var(--ink);
   }
   .inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    height: 64px;
+    height: 72px;
   }
   .brand {
-    font-family: var(--font-display);
-    font-weight: 600;
-    font-size: 1.15rem;
-    color: var(--text);
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 0.82rem;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
     text-decoration: none;
-    white-space: nowrap;
   }
   ul {
     display: flex;
-    gap: 24px;
+    align-items: center;
+    gap: 28px;
     list-style: none;
     margin: 0;
     padding: 0;
   }
-  nav a {
-    color: var(--muted);
+  .plain a {
     text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--muted);
   }
-  nav a:hover {
-    color: var(--text);
+  .plain a:hover {
+    color: var(--ink);
   }
-  @media (max-width: 640px) {
+  @media (max-width: 700px) {
     ul {
-      gap: 14px;
+      gap: 16px;
     }
-    nav li:nth-child(3) {
+    .plain:nth-child(2),
+    .plain:nth-child(3) {
       display: none;
-    }
-    nav a {
-      font-size: 0.88rem;
     }
   }
 </style>

@@ -4,7 +4,7 @@ summary: 'Turned a day of copy-and-paste into a guided AI workflow that builds t
 categories: ['AI automation', 'Workflow improvement']
 role: 'Designed and built the workflow'
 year: '2026'
-tools: ['Claude', 'Python', 'Google Analytics']
+tools: ['Claude', 'Asana', 'Google Analytics']
 outcomes:
   - 'TODO: Report prep went from X hours to Y minutes'
   - 'TODO: Same format every month, fewer errors'

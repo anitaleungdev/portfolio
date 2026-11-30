@@ -8,6 +8,7 @@ export const categories = [
   'Training',
   'Change management',
   'Communications',
+  'UX design',
 ] as const;
 
 const projects = defineCollection({
@@ -21,6 +22,9 @@ const projects = defineCollection({
     tools: z.array(z.string()).default([]),
     // Short, concrete results, e.g. "Cut report prep from 6 hours to 30 minutes".
     outcomes: z.array(z.string()).default([]),
+    // Optional big number shown on the project card, e.g. '8 hrs', with a short label.
+    stat: z.string().optional(),
+    statLabel: z.string().optional(),
     featured: z.boolean().default(false),
     // Lower numbers show first.
     order: z.number().default(100),

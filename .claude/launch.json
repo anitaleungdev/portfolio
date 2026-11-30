@@ -4,8 +4,31 @@
     {
       "name": "portfolio",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["astro", "dev", "--port", "4321"],
+      "runtimeArgs": [
+        "astro",
+        "dev",
+        "--port",
+        "4321"
+      ],
       "port": 4321
+    },
+    {
+      "name": "portfolio-redesign",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "npx astro build --outDir /private/tmp/claude-501/-Users-anitaleung--claude-spares-spare-9JO3pG/3a3fbc05-2a01-4361-a446-8c3223cbc8c1/scratchpad/dist && npx astro preview --outDir /private/tmp/claude-501/-Users-anitaleung--claude-spares-spare-9JO3pG/3a3fbc05-2a01-4361-a446-8c3223cbc8c1/scratchpad/dist --port 4329"
+      ],
+      "port": 4329
+    },
+    {
+      "name": "portfolio-cards",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "npx astro build --outDir /private/tmp/claude-501/-Users-anitaleung--claude-spares-spare-ubAfOr/0c5f1781-9b74-4a52-8ddd-3f91d420a5cb/scratchpad/dist && python3 -m http.server 4331 --bind 127.0.0.1 --directory /private/tmp/claude-501/-Users-anitaleung--claude-spares-spare-ubAfOr/0c5f1781-9b74-4a52-8ddd-3f91d420a5cb/scratchpad/dist"
+      ],
+      "port": 4331
     }
   ]
 }

@@ -1,0 +1,132 @@
+---
+// Small charts for the result cards at the top of the home page.
+// One visual language across all cards:
+//   squares = hours, dots = people, bars = before and after.
+import type { HighlightChart } from '../data/site';
+
+interface Props {
+  chart: HighlightChart;
+}
+const { chart } = Astro.props;
+
+const W = 160; // chart width in SVG units; it scales to the card
+---
+
+{
+  chart.type === 'hours' && (
+    <svg class="stat-chart" viewBox={`0 0 ${W} 40`} aria-hidden="true">
+      {Array.from({ length: chart.max }, (_, i) => {
+        const perRow = 8;
+        const size = 16;
+        const gap = 4;
+        const x = (i % perRow) * (size + gap);
+        const y = Math.floor(i / perRow) * (size + gap);
+        const solid = i < chart.solid;
+        return (
+          <rect
+            x={x + 1}
+            y={y + 1}
+            width={size - 2}
+            height={size - 2}
+            rx="3"
+            class={solid ? 'fill' : 'maybe'}
+          />
+        );
+      })}
+    </svg>
+  )
+}
+
+{
+  chart.type === 'dots' && (
+    <svg class="stat-chart" viewBox={`0 0 ${W} ${Math.ceil(chart.total / chart.perRow) * 16}`} aria-hidden="true">
+      {Array.from({ length: chart.total }, (_, i) => {
+        const step = W / chart.perRow;
+        const r = Math.min(step / 2 - 2, 9);
+        const cx = (i % chart.perRow) * step + step / 2;
+        const cy = Math.floor(i / chart.perRow) * 16 + 8;
+        return <circle cx={cx} cy={cy} r={Math.min(r, 6)} class={i < chart.filled ? 'fill' : 'empty'} />;
+      })}
+    </svg>
+  )
+}
+
+{
+  chart.type === 'people' && (
+    <svg class="stat-chart" viewBox={`0 0 ${W} 40`} aria-hidden="true">
+      {Array.from({ length: chart.total }, (_, i) => {
+        const step = 34;
+        const x = i * step + 17;
+        const filled = i < chart.filled;
+        return (
+          <g class={filled ? 'fill' : 'empty'}>
+            <circle cx={x} cy="10" r="7" />
+            <path d={`M${x - 12} 38 a12 12 0 0 1 24 0 z`} />
+          </g>
+        );
+      })}
+    </svg>
+  )
+}
+
+{
+  chart.type === 'beforeAfter' && (
+    <svg class="stat-chart" viewBox={`0 0 ${W} 38`} aria-hidden="true">
+      {[chart.before, chart.after].map((b, i) => {
+        const x0 = 44; // bars start after the row label
+        const y = i * 22;
+        const full = W - x0; // 100%
+        return (
+          <g>
+            <text x="0" y={y + 11} class="axis">
+              {b.label}
+            </text>
+            <rect x={x0} y={y} width={full} height="15" rx="3" class="track" />
+            <rect x={x0} y={y} width={(b.value / 100) * full} height="15" rx="3" class={i === 0 ? 'faint' : 'fill'} />
+          </g>
+        );
+      })}
+    </svg>
+  )
+}
+
+<style>
+  .stat-chart {
+    display: block;
+    width: 100%;
+    max-width: 160px;
+    height: auto;
+    overflow: visible;
+  }
+  .fill {
+    fill: var(--on-card);
+  }
+  .faint {
+    fill: var(--on-card);
+    opacity: 0.4;
+  }
+  .track {
+    fill: none;
+    stroke: var(--on-card);
+    stroke-width: 1;
+    opacity: 0.3;
+  }
+  .maybe {
+    fill: none;
+    stroke: var(--on-card);
+    stroke-width: 1.5;
+    stroke-dasharray: 3 2;
+  }
+  .empty {
+    fill: none;
+    stroke: var(--on-card);
+    stroke-width: 1.5;
+    opacity: 0.55;
+  }
+  .axis {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    fill: var(--on-card);
+    opacity: 0.75;
+  }
+</style>

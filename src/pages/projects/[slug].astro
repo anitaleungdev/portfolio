@@ -18,34 +18,36 @@ const { Content } = await render(project);
 ---
 
 <Base title={title} description={summary}>
-  <article class="section">
-    <div class="container narrow">
-      <a class="back" href={url('/projects/')}>← All projects</a>
-      <div class="tags">
-        {categories.map((c) => <span class="tag">{c}</span>)}
+  <article>
+    <header class="band-mint top">
+      <div class="container">
+        <a class="back" href={url('/projects/')}>← All projects</a>
+        <div class="tags">
+          {categories.map((c) => <span class="tag">{c}</span>)}
+        </div>
+        <h1>{title}</h1>
+        <p class="summary">{summary}</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>{role}</dd></div>
+          <div><dt>Year</dt><dd>{year}</dd></div>
+          {tools.length > 0 && <div><dt>Tools</dt><dd>{tools.join(', ')}</dd></div>}
+        </dl>
       </div>
-      <h1>{title}</h1>
-      <p class="lead">{summary}</p>
+    </header>
 
-      <dl class="facts">
-        <div><dt>Role</dt><dd>{role}</dd></div>
-        <div><dt>Year</dt><dd>{year}</dd></div>
-        {tools.length > 0 && <div><dt>Tools</dt><dd>{tools.join(', ')}</dd></div>}
-      </dl>
-
+    <div class="container body">
       {
         outcomes.length > 0 && (
-          <div class="outcomes">
+          <aside class="outcomes">
             <h2>Results at a glance</h2>
             <ul>
               {outcomes.map((o) => (
                 <li>{o}</li>
               ))}
             </ul>
-          </div>
+          </aside>
         )
       }
-
       <div class="prose">
         <Content />
       </div>
@@ -54,73 +56,137 @@ const { Content } = await render(project);
 </Base>
 
 <style>
-  .narrow {
-    max-width: 760px;
+  .top {
+    padding: 72px 0 0;
   }
   .back {
     display: inline-block;
-    margin-bottom: 24px;
-    font-weight: 600;
+    margin-bottom: 40px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
     text-decoration: none;
+  }
+  .back:hover {
+    text-decoration: underline;
   }
   .tags {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-bottom: 14px;
+    margin-bottom: 24px;
   }
   h1 {
-    font-size: clamp(2rem, 5vw, 3rem);
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 5.4vw, 4.6rem);
+    line-height: 1.02;
+    letter-spacing: -0.05em;
+    max-width: 18ch;
+    margin-bottom: 32px;
+  }
+  .summary {
+    font-size: 1.2rem;
+    max-width: 58ch;
   }
   .facts {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px 40px;
-    margin: 32px 0;
-    padding: 20px 0;
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
+    gap: 16px 56px;
+    margin: 56px 0 0;
+    padding: 24px 0 32px;
+    border-top: 1px solid var(--mint-line);
   }
   dt {
-    font-size: 0.78rem;
-    font-weight: 600;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--muted);
+    letter-spacing: 0.06em;
+    opacity: 0.75;
   }
   dd {
-    margin: 2px 0 0;
+    margin: 4px 0 0;
     font-weight: 500;
   }
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 720px);
+    gap: 64px;
+    padding-top: 88px;
+    padding-bottom: 120px;
+    align-items: start;
+  }
   .outcomes {
-    background: var(--accent-soft);
+    position: sticky;
+    top: 104px;
+    padding: 28px;
     border-radius: var(--radius);
-    padding: 24px 28px;
-    margin-bottom: 40px;
+    background: var(--c-coral);
+    color: var(--on-card);
   }
   .outcomes h2 {
-    font-size: 1.2rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 16px;
   }
   .outcomes ul {
+    list-style: none;
     margin: 0;
-    padding-left: 20px;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+  }
+  .outcomes li {
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.4;
+    padding-top: 14px;
+    border-top: 1px solid rgb(10 30 46 / 0.25);
+  }
+  .prose {
+    grid-column: 2;
   }
   .prose :global(h2) {
-    font-size: 1.5rem;
-    margin-top: 1.8em;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2.6vw, 2rem);
+    letter-spacing: -0.04em;
+    margin-top: 2em;
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose :global(a) {
+    text-decoration: underline;
   }
   .prose :global(blockquote) {
     margin: 0 0 1.5em;
-    padding: 12px 18px;
-    border-left: 3px solid var(--accent);
-    background: var(--surface-2);
-    border-radius: 0 8px 8px 0;
-    color: var(--muted);
+    padding: 16px 20px;
+    border-left: 3px solid var(--ink);
+    background: var(--mint);
+    color: var(--on-mint);
+    border-radius: 0 12px 12px 0;
   }
   .prose :global(blockquote p) {
     margin: 0;
   }
   .prose :global(li) {
-    margin-bottom: 0.4em;
+    margin-bottom: 0.5em;
+  }
+  @media (max-width: 900px) {
+    .body {
+      grid-template-columns: 1fr;
+      gap: 48px;
+      padding-top: 56px;
+      padding-bottom: 80px;
+    }
+    .outcomes {
+      position: static;
+    }
+    .prose {
+      grid-column: 1;
+    }
   }
 </style>
