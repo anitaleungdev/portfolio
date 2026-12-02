@@ -5,10 +5,10 @@ import { url } from '../lib/url';
 // The Samples link appears once there's a sample to show (drafts count only on your computer).
 const hasSamples = workSamples.some((t) => import.meta.env.DEV || !t.draft);
 const links = [
+  { href: url('/#experience'), label: 'About' },
   { href: url('/#work'), label: 'Work' },
   ...(hasSamples ? [{ href: url('/#training'), label: 'Samples' }] : []),
   { href: url('/#focus'), label: 'What I do' },
-  { href: url('/#experience'), label: 'Experience' },
 ];
 const [first, ...rest] = site.name.split(' ');
 ---
@@ -16,13 +16,8 @@ const [first, ...rest] = site.name.split(' ');
 <header class="header">
   <div class="container inner">
     <a class="brand" href={url('/')} aria-label={`${site.name}, home`}>
-      <!-- Logo: a pinwheel of four blades, one for each area of work. One blade is mint. -->
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-        <polygon points="0,0 15,0 15,15" fill="currentColor" />
-        <polygon points="32,0 32,15 17,15" fill="var(--c-mint)" />
-        <polygon points="32,32 17,32 17,17" fill="currentColor" />
-        <polygon points="0,32 0,17 15,17" fill="currentColor" />
-      </svg>
+      <!-- Logo: "al." on a navy tile, with a mint period. Matches the browser-tab icon (public/favicon.svg). -->
+      <span class="mark" aria-hidden="true">al<span class="dot"></span></span>
       <span class="name">
         <span>{first}</span>
         <span>{rest.join(' ')}</span>
@@ -66,9 +61,29 @@ const [first, ...rest] = site.name.split(' ');
     text-decoration: none;
   }
   .mark {
-    width: 32px;
-    height: 32px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.09em;
+    width: 36px;
+    height: 36px;
+    padding-top: 0.38em;
     flex: none;
+    box-sizing: border-box;
+    border-radius: 9px;
+    background: #0a1e2e;
+    color: #fff;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 21px;
+    letter-spacing: -0.03em;
+    text-transform: none;
+  }
+  .dot {
+    width: 0.24em;
+    height: 0.24em;
+    border-radius: 50%;
+    background: var(--c-mint);
   }
   .name {
     display: flex;
@@ -81,6 +96,9 @@ const [first, ...rest] = site.name.split(' ');
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+  ul a {
+    white-space: nowrap;
   }
   .plain a {
     text-decoration: none;
@@ -96,6 +114,12 @@ const [first, ...rest] = site.name.split(' ');
     }
     .plain:nth-child(2),
     .plain:nth-child(3) {
+      display: none;
+    }
+  }
+  /* Narrow phones: only About and Get in touch fit next to the name. */
+  @media (max-width: 480px) {
+    .plain:not(:first-child) {
       display: none;
     }
   }

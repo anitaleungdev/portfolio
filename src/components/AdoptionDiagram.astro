@@ -14,13 +14,8 @@ const disciplines = [
     <p>I help teams figure out where AI can make their work easier, then help them put it to use. I look at how people do the work today, what should change and where they’ll need support. My background in UX design and web development also lets me build and test a tool when the team needs one.</p>
   </div>
   <div class="core">
-    <!-- The site's pinwheel logo: four blades for the four areas below. -->
-    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
-      <polygon points="0,0 15,0 15,15" fill="#fff" />
-      <polygon points="32,0 32,15 17,15" fill="var(--c-mint)" />
-      <polygon points="32,32 17,32 17,17" fill="#fff" />
-      <polygon points="0,32 0,17 15,17" fill="#fff" />
-    </svg>
+    <!-- The site's "al." logo, with a mint period. Matches the header and browser-tab icon. -->
+    <span class="mark" aria-hidden="true">al<span class="dot"></span></span>
     <p class="core-title">AI adoption <span>and enablement</span></p>
   </div>
   <div class="join left" aria-hidden="true"></div>
@@ -85,10 +80,21 @@ const disciplines = [
     letter-spacing: normal;
   }
   .mark {
-    display: block;
-    width: 3rem;
-    height: 3rem;
-    margin: 0 auto 1rem;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.09em;
+    width: fit-content;
+    margin: 0 auto 0.85rem;
+    font: 600 3.25rem/1 var(--font-body);
+    letter-spacing: -0.03em;
+    color: #fff;
+  }
+  .dot {
+    width: 0.24em;
+    height: 0.24em;
+    border-radius: 50%;
+    background: var(--c-mint);
   }
   .discipline {
     border-left: 0.32rem solid var(--accent);
@@ -122,7 +128,7 @@ const disciplines = [
   @media (max-width: 800px) {
     #approach { grid-template: auto / repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
     .core { grid-area: auto / 1 / auto / -1; display: flex; align-items: center; gap: 1rem; text-align: left; padding: 1.25rem; }
-    .mark { width: 2.75rem; flex: none; margin: 0; }
+    .mark { flex: none; margin: 0; font-size: 2.5rem; }
     .join { display: none; }
     .discipline { margin: 0; align-self: start; }
     .lede { margin-bottom: 0; }

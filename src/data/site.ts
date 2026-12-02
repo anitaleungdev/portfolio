@@ -5,9 +5,10 @@ export const site = {
   eyebrow: 'AI adoption · Change management · Training · Communications',
   // Line under your name in the hero.
   headline: 'I help people learn new AI tools and make them part of their work.',
-  // One or two sentences for the hero intro.
   intro:
-    'I lead the communications team at The Villages Golf & Country Club. Our editors use AI tools to check incoming stories and lay out the newspaper. I built Wallace, our AI editorial assistant, to sort submissions and prepare them for an editor’s review. It saves us an estimated eight staff hours in a typical week.',
+    'I started in UX/UI design, following the steps customers took and looking for places where I could make things easier. Learning to ask questions and listen closely helped me in hiring, too. When I worked in HR, I used those skills to understand what candidates did well and where their strengths would fit.',
+  communityIntro:
+    'Today I lead communications at The Villages Golf & Country Club, a community for people 55 and older. Part of my job is staying in touch with what’s on residents’ minds. When the same question keeps coming up, I know it’s something we need to explain more clearly.',
   location: 'San Jose, California',
   // Headshot shown next to your name in the intro. The file lives in /public. Leave as '' to hide it.
   photo: '/images/anita-leung.jpg',

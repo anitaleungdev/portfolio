@@ -38,6 +38,24 @@
         "npx astro build --outDir /private/tmp/claude-501/-Users-anitaleung--claude-spares-spare-JK1yQm/feb89807-2939-4fca-98ec-6065b885caf6/scratchpad/dist && python3 -m http.server ${PORT:-4333} --bind 127.0.0.1 --directory /private/tmp/claude-501/-Users-anitaleung--claude-spares-spare-JK1yQm/feb89807-2939-4fca-98ec-6065b885caf6/scratchpad/dist"
       ],
       "port": 4333
+    },
+    {
+      "name": "portfolio-privacy",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "npx astro build --outDir /private/tmp/claude-501/s/812756621585/scratchpad/dist && python3 -m http.server ${PORT:-4335} --bind 127.0.0.1 --directory /private/tmp/claude-501/s/812756621585/scratchpad/dist"
+      ],
+      "port": 4335
+    },
+    {
+      "name": "portfolio-al-logo",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "npx astro build --outDir /private/tmp/claude-501/s/441840808851/scratchpad/dist && python3 -m http.server ${PORT:-4337} --bind 127.0.0.1 --directory /private/tmp/claude-501/s/441840808851/scratchpad/dist"
+      ],
+      "port": 4337
     }
   ]
 }

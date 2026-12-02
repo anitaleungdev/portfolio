@@ -5,7 +5,7 @@ import AdoptionDiagram from '../components/AdoptionDiagram.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import StatChart from '../components/StatChart.astro';
 import { site, focusAreas, highlights, workSamples } from '../data/site';
-import { experience, education, skills } from '../data/experience';
+import { education, skills } from '../data/experience';
 import { url } from '../lib/url';
 
 // Drafts show only while working on the site locally, never on the live site.
@@ -63,7 +63,7 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
   <section class="band-mint intro">
     <div class="container">
       <p class="statement">{site.headline}</p>
-      <div class="intro-row">
+      <div class="intro-row" id="experience">
         <div class="who">
           {
             site.photo && (
@@ -80,8 +80,10 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
         </div>
         <div class="intro-text">
           <p>{site.intro}</p>
+          <p>{site.communityIntro}</p>
           <div class="intro-links">
             <a class="arrow-link" href="#work">See my work</a>
+            {site.linkedin && <a class="arrow-link" href={site.linkedin}>View my work history on LinkedIn</a>}
             {site.resumeFile && <a class="arrow-link" href={url(`/${site.resumeFile}`)}>Download resume</a>}
           </div>
         </div>
@@ -150,37 +152,11 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
     </div>
   </section>
 
-  <!-- Experience on mint, as an accordion -->
-  <section class="band-mint section" id="experience">
+  <section class="band-mint section" aria-label="Education, credentials and tools">
     <div class="container">
-      <h2 class="display">Experience</h2>
-      <div class="jobs">
-        {
-          experience.map((job, i) => (
-            <details class="job" open={i === 0}>
-              <summary>
-                <span class="job-role">{job.role}</span>
-                <span class="job-org">{job.org}</span>
-                <span class="job-dates">{job.dates}</span>
-                <span class="job-arrow" aria-hidden="true">↓</span>
-              </summary>
-              <div class="job-body">
-                {job.history && <p>{job.history}</p>}
-                {job.summary && <p>{job.summary}</p>}
-                <ul>
-                  {job.points.map((pt) => (
-                    <li>{pt}</li>
-                  ))}
-                </ul>
-              </div>
-            </details>
-          ))
-        }
-      </div>
-
       <div class="extras">
         <div>
-          <h3 class="eyebrow">Education and credentials</h3>
+          <h2 class="eyebrow">Education and credentials</h2>
           <ul class="education">
             {
               education.map((e) => (
@@ -193,7 +169,7 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
           </ul>
         </div>
         <div>
-          <h3 class="eyebrow">Tools</h3>
+          <h2 class="eyebrow">Tools</h2>
           <div class="chips">
             {skills.map((s) => <span class="chip">{s}</span>)}
           </div>
@@ -516,67 +492,10 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
     max-width: 48ch;
   }
 
-  /* ---------- Experience ---------- */
-  .jobs {
-    border-top: 1px solid var(--mint-line);
-  }
-  .job {
-    border-bottom: 1px solid var(--mint-line);
-  }
-  .job summary {
-    list-style: none;
-    cursor: pointer;
-    display: grid;
-    grid-template-columns: 1.3fr 1fr 190px 40px;
-    gap: 8px 32px;
-    align-items: baseline;
-    padding: 30px 0;
-  }
-  .job summary::-webkit-details-marker {
-    display: none;
-  }
-  .job-role {
-    font-family: var(--font-mono);
-    font-size: clamp(1.15rem, 2.2vw, 1.6rem);
-    letter-spacing: -0.03em;
-  }
-  .job-org {
-    font-weight: 500;
-  }
-  .job-dates {
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    white-space: nowrap;
-  }
-  .job-arrow {
-    justify-self: end;
-    font-size: 1.4rem;
-    transition: transform 0.25s ease;
-  }
-  .job[open] .job-arrow {
-    transform: rotate(180deg);
-  }
-  .job summary:hover .job-role {
-    text-decoration: underline;
-    text-underline-offset: 6px;
-    text-decoration-thickness: 1px;
-  }
-  .job-body {
-    padding: 0 0 36px;
-    max-width: 78ch;
-  }
-  .job-body ul {
-    margin: 0;
-    padding-left: 20px;
-  }
-  .job-body li {
-    margin-bottom: 0.5em;
-  }
   .extras {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 48px;
-    margin-top: 72px;
   }
   .education {
     list-style: none;
@@ -694,20 +613,6 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
     .row-body {
       grid-column: 2;
     }
-    .job summary {
-      grid-template-columns: 1fr 28px;
-      gap: 4px 12px;
-    }
-    .job-role {
-      grid-column: 1;
-    }
-    .job-arrow {
-      grid-column: 2;
-      grid-row: 1;
-    }
-    .job-org,
-    .job-dates {
-      grid-column: 1;
-    }
+
   }
 </style>
