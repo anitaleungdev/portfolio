@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+// Change this date whenever you change the policy below.
+const updated = 'Dec. 2, 2026';
+---
+
+<Base title="Privacy policy" description={`How ${site.name}'s website handles visitor information.`}>
+  <section class="section">
+    <div class="container policy">
+      <h1>Privacy policy</h1>
+      <p class="updated">Last updated {updated}</p>
+
+      <p>
+        This is my personal website. You can read it without signing up or giving me any information. This page
+        explains what information is collected when you visit and how it’s used.
+      </p>
+
+      <h2>What’s collected</h2>
+
+      <h3>Google Analytics</h3>
+      <p>
+        I use Google Analytics to see how many people visit the site and which pages they read. When you visit, it
+        sets cookies in your browser and records information such as the pages you view, how long you stay, the
+        website that sent you here, your general location (such as your city) and your type of device and browser.
+        It doesn’t tell me who you are, and Google Analytics doesn’t store IP addresses.
+      </p>
+      <p>
+        Google handles this information under its own privacy policy. You can read{' '}
+        <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.
+      </p>
+
+      <h3>Hosting</h3>
+      <p>
+        The company that hosts this site may keep standard server logs, such as IP addresses and the date and time
+        of each visit, for security and to keep the site running.
+      </p>
+
+      <h3>If you contact me</h3>
+      <p>If you email me or message me on LinkedIn, I’ll use what you send to reply to you.</p>
+
+      <h2>What I don’t do</h2>
+      <p>
+        I don’t sell your information, use it for advertising or share it with anyone other than the services named
+        above.
+      </p>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li>You can block or delete cookies in your browser settings. The site works the same without them.</li>
+        <li>
+          You can stop Google Analytics from recording your visits with Google’s{' '}
+          <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">opt-out browser add-on</a>.
+        </li>
+        <li>
+          Some browsers send a “Do Not Track” signal. This site doesn’t respond to it, but the two options above
+          will stop Google Analytics.
+        </li>
+      </ul>
+
+      <h2>Children</h2>
+      <p>This site isn’t meant for children under 13, and I don’t knowingly collect information from them.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If I change this policy, I’ll post the new version here and update the date at the top.</p>
+
+      <h2>Questions</h2>
+      <p>
+        If you have a question about this policy,{' '}
+        {
+          site.email ? (
+            <>
+              email me at <a href={`mailto:${site.email}`}>{site.email}</a>.
+            </>
+          ) : site.linkedin ? (
+            <>
+              send me a message on{' '}
+              <a href={site.linkedin} rel="noopener">
+                LinkedIn
+              </a>
+              .
+            </>
+          ) : (
+            'please get in touch.'
+          )
+        }
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .policy {
+    max-width: calc(68ch + 2 * var(--gutter));
+  }
+  h1 {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    letter-spacing: -0.03em;
+    margin: 0 0 12px;
+  }
+  .updated {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin: 0 0 40px;
+  }
+  h2 {
+    font-size: 1.5rem;
+    margin: 48px 0 12px;
+  }
+  h3 {
+    font-size: 1.1rem;
+    margin: 28px 0 8px;
+  }
+  ul {
+    padding-left: 1.2em;
+  }
+  li {
+    margin-bottom: 10px;
+  }
+</style>

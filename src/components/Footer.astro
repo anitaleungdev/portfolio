@@ -1,5 +1,6 @@
 ---
 import { site } from '../data/site';
+import { url } from '../lib/url';
 
 const year = new Date().getFullYear();
 
@@ -33,6 +34,7 @@ const contactLinks = [
     </div>
     <div class="bottom">
       <p>© {year} {site.name}</p>
+      <p><a href={url('/privacy/')}>Privacy policy</a></p>
       <p>{site.location}</p>
     </div>
   </div>
@@ -87,6 +89,12 @@ const contactLinks = [
   }
   .bottom p {
     margin: 0;
+  }
+  .bottom a {
+    color: inherit;
+  }
+  .bottom a:hover {
+    color: #e9efec;
   }
   @media (max-width: 800px) {
     .footer {

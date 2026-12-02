@@ -4,12 +4,12 @@ import Base from '../layouts/Base.astro';
 import AdoptionDiagram from '../components/AdoptionDiagram.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import StatChart from '../components/StatChart.astro';
-import { site, focusAreas, highlights, trainingSamples } from '../data/site';
+import { site, focusAreas, highlights, workSamples } from '../data/site';
 import { experience, education, skills } from '../data/experience';
 import { url } from '../lib/url';
 
 // Drafts show only while working on the site locally, never on the live site.
-const samples = trainingSamples.filter((t) => import.meta.env.DEV || !t.draft);
+const samples = workSamples.filter((t) => import.meta.env.DEV || !t.draft);
 const sampleColors = ['var(--c-lilac)', 'var(--c-sky)', 'var(--c-peach)', 'var(--c-coral)', 'var(--c-mint)'];
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft))
@@ -101,19 +101,18 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
     </div>
   </section>
 
-  <!-- Training samples -->
+  <!-- Work samples -->
   {
     samples.length > 0 && (
       <section class="section" id="training">
         <div class="container">
-          <h2 class="display">Training samples</h2>
-          <p class="section-intro">Short videos, guides and templates like the ones I make for staff.</p>
+          <h2 class="display">Work samples</h2>
           <ul class="samples">
             {samples.map((t, i) => {
               const href = t.link || (t.file ? url(`/training/${t.file}`) : undefined);
               const Inner = href ? 'a' : 'div';
               return (
-                <li class="sample" style={`--card: ${sampleColors[i % sampleColors.length]}`}>
+                <li class="sample" id={t.id} style={`--card: ${sampleColors[i % sampleColors.length]}`}>
                   <Inner class="sample-inner" href={href}>
                     <span class="sample-kind">
                       {t.kind}
@@ -122,7 +121,7 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
                     </span>
                     <h3 class="sample-title">{t.title}</h3>
                     <p class="sample-desc">{t.description}</p>
-                    {href && <span class="arrow-link sample-go">{t.kind === 'Video' ? 'Watch' : 'Open'}</span>}
+                    {href && <span class="arrow-link sample-go">{t.linkLabel ?? (t.kind === 'Video' ? 'Watch' : 'Open')}</span>}
                   </Inner>
                 </li>
               );
@@ -415,12 +414,7 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
     color: #fff;
   }
 
-  /* ---------- Training samples ---------- */
-  .section-intro {
-    margin: -24px 0 40px;
-    color: var(--muted);
-    max-width: 52ch;
-  }
+  /* ---------- Work samples ---------- */
   .samples {
     list-style: none;
     margin: 0;
@@ -429,6 +423,7 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
   }
+  .sample:only-child { grid-column: 1 / -1; max-width: 44rem; }
   .sample {
     border-radius: var(--radius);
     background: var(--card);

@@ -19,6 +19,9 @@ export const site = {
   github: '', // hidden until there are public repos to show: 'https://github.com/anitaleungdev'
   // Put your resume PDF in /public and set the file name here, e.g. 'Anita-Leung-Resume.pdf'.
   resumeFile: '',
+  // Google Analytics "Measurement ID" (looks like 'G-XXXXXXXXXX'). Leave as '' to turn analytics off.
+  // It only runs on the published site, so your own previews aren't counted.
+  googleAnalyticsId: 'G-K337DVE0MB',
   // The giant words at the top of the home page. Keep them short.
   tagline: ['Learn', 'Train', 'Change'],
   // Shown in the black "let's talk" footer on every page.
@@ -114,12 +117,14 @@ export const focusAreas = [
   },
 ];
 
-// Training samples: short videos, guides and templates that show how you teach.
+// Work samples: communications and training materials.
 // Put files in /public/training/ and set `file` to the file name, or set `link` to a
 // web address (YouTube, Loom and so on). Samples marked draft: true show only on your
 // computer while you work on the site, with a "Draft" label; they stay off the live site.
 // The section is hidden on the live site until at least one sample isn't a draft.
-export interface TrainingSample {
+export interface WorkSample {
+  id?: string;
+  linkLabel?: string;
   title: string;
   kind: 'Video' | 'Guide' | 'Template';
   description: string;
@@ -130,7 +135,16 @@ export interface TrainingSample {
   draft?: boolean;
 }
 
-export const trainingSamples: TrainingSample[] = [
+export const workSamples: WorkSample[] = [
+  {
+    id: 'resident-guide',
+    title: 'Helping residents know who to contact',
+    kind: 'Guide',
+    description: 'I created a quick-reference guide and handed it out when I spoke at Verano’s monthly district meeting. The first page answers a question residents often ask: “Who do I contact?” Another page explains when to send a letter to the newspaper, ask the board a question or give management feedback. We published pages from the guide several times in The Villager and The Villager Mini, especially the contact page.',
+    length: '4 pages',
+    link: 'https://alwd.co/resident-guide',
+    linkLabel: 'Read the resident guide (PDF)',
+  },
   {
     title: 'How to check an AI draft before you send it',
     kind: 'Video',
