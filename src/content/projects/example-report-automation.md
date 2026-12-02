@@ -9,6 +9,7 @@ outcomes:
   - 'TODO: Report prep went from X hours to Y minutes'
   - 'TODO: Same format every month, fewer errors'
 featured: true
+draft: true # hidden until replaced with a real project
 order: 1
 ---
 

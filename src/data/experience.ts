@@ -3,8 +3,9 @@ export const experience = [
   {
     role: 'Communications Manager',
     org: 'The Villages Golf & Country Club',
-    dates: 'September 2025 – Present',
-    history: 'At The Villages since July 2024. Prior roles: Human Resources Coordinator and Systems Integration Coordinator.',
+    // Dates cover the whole time at The Villages; the line below gives the promotion date.
+    dates: 'July 2024 – Present',
+    history: 'Communications Manager since September 2025. Before that, Human Resources Coordinator and Systems Integration Coordinator.',
     summary:
       'Manage the communications budget and a team of four serving more than 4,000 residents. Advise the general manager and boards on how to communicate changes to the community.',
     points: [

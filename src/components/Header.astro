@@ -1,9 +1,12 @@
 ---
-import { site } from '../data/site';
+import { site, trainingSamples } from '../data/site';
 import { url } from '../lib/url';
 
+// The Training link appears once there's a sample to show (drafts count only on your computer).
+const hasSamples = trainingSamples.some((t) => import.meta.env.DEV || !t.draft);
 const links = [
   { href: url('/#work'), label: 'Work' },
+  ...(hasSamples ? [{ href: url('/#training'), label: 'Training' }] : []),
   { href: url('/#focus'), label: 'What I do' },
   { href: url('/#experience'), label: 'Experience' },
 ];
@@ -13,8 +16,17 @@ const [first, ...rest] = site.name.split(' ');
 <header class="header">
   <div class="container inner">
     <a class="brand" href={url('/')} aria-label={`${site.name}, home`}>
-      <span>{first}</span>
-      <span>{rest.join(' ')}</span>
+      <!-- Logo: a pinwheel of four blades, one for each area of work. One blade is mint. -->
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+        <polygon points="0,0 15,0 15,15" fill="currentColor" />
+        <polygon points="32,0 32,15 17,15" fill="var(--c-mint)" />
+        <polygon points="32,32 17,32 17,17" fill="currentColor" />
+        <polygon points="0,32 0,17 15,17" fill="currentColor" />
+      </svg>
+      <span class="name">
+        <span>{first}</span>
+        <span>{rest.join(' ')}</span>
+      </span>
     </a>
     <nav aria-label="Main">
       <ul>
@@ -43,14 +55,24 @@ const [first, ...rest] = site.name.split(' ');
   }
   .brand {
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 12px;
     font-family: var(--font-mono);
     font-weight: 500;
-    font-size: 0.82rem;
-    line-height: 1.05;
-    letter-spacing: 0.02em;
+    font-size: 1.1rem;
+    line-height: 1;
+    letter-spacing: 0.01em;
     text-transform: uppercase;
     text-decoration: none;
+  }
+  .mark {
+    width: 32px;
+    height: 32px;
+    flex: none;
+  }
+  .name {
+    display: flex;
+    flex-direction: column;
   }
   ul {
     display: flex;

@@ -10,27 +10,62 @@ interface Props {
 const { chart } = Astro.props;
 
 const W = 160; // chart width in SVG units; it scales to the card
+const DOT = 9; // size of one cell in the dot grid
+
+// Hours are drawn as clock faces: one face = 12 hours.
+// The solid wedge is the sure number; a lighter wedge shows the top of a range.
+const R = 26;
+const clocks: { solid: number; maybe: number }[] = [];
+if (chart.type === 'hours') {
+  const count = Math.ceil(chart.max / 12);
+  for (let i = 0; i < count; i++) {
+    const start = i * 12;
+    const solid = Math.max(0, Math.min(12, chart.solid - start));
+    const upTo = Math.max(0, Math.min(12, chart.max - start));
+    clocks.push({ solid, maybe: upTo - solid });
+  }
+}
+// A pie slice from hour h0 to hour h1, clockwise from 12 o'clock.
+const wedge = (cx: number, cy: number, r: number, h0: number, h1: number) => {
+  const pt = (h: number) => {
+    const a = (h / 12) * 2 * Math.PI;
+    return `${(cx + r * Math.sin(a)).toFixed(2)} ${(cy - r * Math.cos(a)).toFixed(2)}`;
+  };
+  const large = h1 - h0 > 6 ? 1 : 0;
+  return `M${cx} ${cy} L${pt(h0)} A${r} ${r} 0 ${large} 1 ${pt(h1)} Z`;
+};
 ---
 
 {
   chart.type === 'hours' && (
-    <svg class="stat-chart" viewBox={`0 0 ${W} 40`} aria-hidden="true">
-      {Array.from({ length: chart.max }, (_, i) => {
-        const perRow = 8;
-        const size = 16;
-        const gap = 4;
-        const x = (i % perRow) * (size + gap);
-        const y = Math.floor(i / perRow) * (size + gap);
-        const solid = i < chart.solid;
+    <svg class="stat-chart" viewBox={`0 0 ${W} 56`} aria-hidden="true">
+      {clocks.map((c, i) => {
+        const cx = R + 2 + i * (2 * R + 12);
+        const cy = R + 2;
         return (
-          <rect
-            x={x + 1}
-            y={y + 1}
-            width={size - 2}
-            height={size - 2}
-            rx="3"
-            class={solid ? 'fill' : 'maybe'}
-          />
+          <g>
+            <circle cx={cx} cy={cy} r={R} class="face" />
+            {c.solid >= 12 ? (
+              <circle cx={cx} cy={cy} r={R - 3} class="fill" />
+            ) : (
+              c.solid > 0 && <path d={wedge(cx, cy, R - 3, 0, c.solid)} class="fill" />
+            )}
+            {c.maybe > 0 && <path d={wedge(cx, cy, R - 3, c.solid, c.solid + c.maybe)} class="faint" />}
+            {Array.from({ length: 12 }, (_, h) => {
+              const a = (h / 12) * 2 * Math.PI;
+              const r1 = R - 1.5;
+              const r2 = R - (h % 3 === 0 ? 6 : 4);
+              return (
+                <line
+                  x1={cx + r1 * Math.sin(a)}
+                  y1={cy - r1 * Math.cos(a)}
+                  x2={cx + r2 * Math.sin(a)}
+                  y2={cy - r2 * Math.cos(a)}
+                  class={c.solid >= 12 || h < c.solid ? 'tick-on' : 'tick'}
+                />
+              );
+            })}
+          </g>
         );
       })}
     </svg>
@@ -39,13 +74,11 @@ const W = 160; // chart width in SVG units; it scales to the card
 
 {
   chart.type === 'dots' && (
-    <svg class="stat-chart" viewBox={`0 0 ${W} ${Math.ceil(chart.total / chart.perRow) * 16}`} aria-hidden="true">
+    <svg class="stat-chart" viewBox={`0 0 ${W} ${Math.ceil(chart.total / chart.perRow) * DOT}`} aria-hidden="true">
       {Array.from({ length: chart.total }, (_, i) => {
-        const step = W / chart.perRow;
-        const r = Math.min(step / 2 - 2, 9);
-        const cx = (i % chart.perRow) * step + step / 2;
-        const cy = Math.floor(i / chart.perRow) * 16 + 8;
-        return <circle cx={cx} cy={cy} r={Math.min(r, 6)} class={i < chart.filled ? 'fill' : 'empty'} />;
+        const cx = (i % chart.perRow) * DOT + DOT / 2;
+        const cy = Math.floor(i / chart.perRow) * DOT + DOT / 2;
+        return <circle cx={cx} cy={cy} r={DOT / 2 - 1.2} class={i < chart.filled ? 'fill' : 'empty'} />;
       })}
     </svg>
   )
@@ -73,12 +106,12 @@ const W = 160; // chart width in SVG units; it scales to the card
   chart.type === 'beforeAfter' && (
     <svg class="stat-chart" viewBox={`0 0 ${W} 38`} aria-hidden="true">
       {[chart.before, chart.after].map((b, i) => {
-        const x0 = 44; // bars start after the row label
+        const x0 = 56; // bars start after the row label
         const y = i * 22;
         const full = W - x0; // 100%
         return (
           <g>
-            <text x="0" y={y + 11} class="axis">
+            <text x="0" y={y + 12} class="axis">
               {b.label}
             </text>
             <rect x={x0} y={y} width={full} height="15" rx="3" class="track" />
@@ -111,11 +144,20 @@ const W = 160; // chart width in SVG units; it scales to the card
     stroke-width: 1;
     opacity: 0.3;
   }
-  .maybe {
+  .face {
     fill: none;
     stroke: var(--on-card);
     stroke-width: 1.5;
-    stroke-dasharray: 3 2;
+  }
+  .tick {
+    stroke: var(--on-card);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+  }
+  .tick-on {
+    stroke: var(--card);
+    stroke-width: 1.2;
+    stroke-linecap: round;
   }
   .empty {
     fill: none;
@@ -125,7 +167,7 @@ const W = 160; // chart width in SVG units; it scales to the card
   }
   .axis {
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: 12px;
     fill: var(--on-card);
     opacity: 0.75;
   }

@@ -1,0 +1,135 @@
+---
+// side: which column the area sits in on wider screens. Within a side, the first one is on top.
+const disciplines = [
+  { title: 'Change management', detail: 'I teach people how to use a new tool and help them practice until they can use it on their own.', color: 'var(--c-mint)', side: 'left' },
+  { title: 'Communications', detail: 'I explain what’s changing, why it matters and what people can expect.', color: 'var(--c-peach)', side: 'left' },
+  { title: 'AI and technology', detail: 'I build and test tools with the kinds of tasks my team handles every day.', color: 'var(--c-sky)', side: 'right' },
+  { title: 'Design thinking', detail: 'My background in UX/UI design helps me understand people and each step of their journey.', color: 'var(--c-lilac)', side: 'right' },
+];
+---
+
+<section id="approach" aria-labelledby="approach-title">
+  <div class="lede">
+    <h2 id="approach-title">How I approach AI adoption</h2>
+    <p>I help teams figure out where AI can make their work easier, then help them put it to use. I look at how people do the work today, what should change and where they’ll need support. My background in UX design and web development also lets me build and test a tool when the team needs one.</p>
+  </div>
+  <div class="core">
+    <!-- The site's pinwheel logo: four blades for the four areas below. -->
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+      <polygon points="0,0 15,0 15,15" fill="#fff" />
+      <polygon points="32,0 32,15 17,15" fill="var(--c-mint)" />
+      <polygon points="32,32 17,32 17,17" fill="#fff" />
+      <polygon points="0,32 0,17 15,17" fill="#fff" />
+    </svg>
+    <p class="core-title">AI adoption <span>and enablement</span></p>
+  </div>
+  <div class="join left" aria-hidden="true"></div>
+  <div class="join right" aria-hidden="true"></div>
+  {disciplines.map(({ title, detail, color, side }) => (
+    <div class={`discipline side-${side}`} style={`--accent: ${color}`}>
+      <h3>{title}</h3>
+      <p>{detail}</p>
+    </div>
+  ))}
+</section>
+
+<style>
+  #approach {
+    margin-top: clamp(2.5rem, 6vw, 5rem);
+    padding: clamp(1.25rem, 3.5vw, 3rem);
+    background: #f6fbf8;
+    border: 1px solid var(--mint-line);
+    border-radius: var(--radius);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(2rem, 0.24fr) minmax(0, 0.85fr) minmax(2rem, 0.24fr) minmax(0, 1fr);
+    grid-template-rows: auto repeat(2, 1fr);
+    grid-auto-flow: row dense;
+    align-items: center;
+  }
+  .lede {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-bottom: clamp(1rem, 2vw, 1.5rem);
+    color: var(--on-mint);
+  }
+  .lede h2 {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .lede p { margin: 0; font-size: 1.1rem; line-height: 1.55; color: #425664; }
+  .side-left { grid-column: 1; }
+  .side-right { grid-column: 5; }
+  .core {
+    grid-area: 2 / 3 / span 2;
+    padding: 1.75rem 1rem;
+    text-align: center;
+    border-radius: var(--radius);
+    background: var(--navy);
+    color: #fff;
+  }
+  .core-title {
+    font-weight: 500;
+    line-height: 1.15;
+    font-family: var(--font-mono);
+    font-size: clamp(1.25rem, 2.35vw, 2rem);
+    letter-spacing: -0.05em;
+    margin: 0;
+  }
+  .core-title span {
+    display: block;
+    font: 400 1rem/1.55 var(--font-body);
+    color: var(--on-navy);
+    letter-spacing: normal;
+  }
+  .mark {
+    display: block;
+    width: 3rem;
+    height: 3rem;
+    margin: 0 auto 1rem;
+  }
+  .discipline {
+    border-left: 0.32rem solid var(--accent);
+    padding: 0.2rem 0 0.2rem 1rem;
+    margin-block: 1rem;
+  }
+  .discipline h3 {
+    margin: 0 0 0.4rem;
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .discipline p { margin: 0; font-size: 1rem; line-height: 1.5; color: #425664; }
+  .join {
+    grid-row: 2 / span 2;
+    position: relative;
+    height: 50%;
+    color: #86a79b;
+  }
+  .left { grid-column: 2; }
+  .right { grid-column: 4; transform: scaleX(-1); }
+  .join::before, .join::after { content: ''; position: absolute; }
+  .join::before {
+    inset: 0 45% 0 0;
+    border: 1px solid;
+    border-left: 0;
+    border-radius: 0 0.75rem 0.75rem 0;
+  }
+  .join::after { inset: 50% 0 auto 55%; border-top: 1px solid; }
+
+  @media (max-width: 800px) {
+    #approach { grid-template: auto / repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    .core { grid-area: auto / 1 / auto / -1; display: flex; align-items: center; gap: 1rem; text-align: left; padding: 1.25rem; }
+    .mark { width: 2.75rem; flex: none; margin: 0; }
+    .join { display: none; }
+    .discipline { margin: 0; align-self: start; }
+    .lede { margin-bottom: 0; }
+    .side-right { grid-column: 2; }
+  }
+  @media (max-width: 520px) {
+    #approach { grid-template-columns: 1fr; }
+    .side-right { grid-column: 1; }
+  }
+</style>

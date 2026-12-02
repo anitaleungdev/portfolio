@@ -9,6 +9,7 @@ outcomes:
   - 'TODO: Open rate rose from X% to Y%'
   - 'TODO: Fewer repeat questions to staff'
 featured: true
+draft: true # hidden until replaced with a real project
 order: 3
 ---
 

@@ -11,7 +11,7 @@ outcomes:
 stat: "8 hrs"
 statLabel: "saved in a typical week"
 featured: true
-order: 0
+order: 1
 ---
 
 ## Before Wallace

@@ -9,6 +9,7 @@ outcomes:
   - 'TODO: X staff trained across Y teams'
   - 'TODO: Z% of work moved to the new tool within N weeks'
 featured: true
+draft: true # hidden until replaced with a real project
 order: 2
 ---
 

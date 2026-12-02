@@ -4,6 +4,7 @@ import { z } from 'astro/zod';
 
 export const categories = [
   'AI automation',
+  'Built with AI',
   'Workflow improvement',
   'Training',
   'Change management',
