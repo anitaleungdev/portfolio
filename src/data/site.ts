@@ -9,10 +9,11 @@ export const site = {
   headline: 'I help people learn new AI tools and make them part of their work.',
   location: 'San Jose, California',
   // Shown under the headline in the intro. Each text item is one paragraph.
+  // Wrap words in == to give them a highlighter stroke, like ==this==.
   // A { list: [...] } item becomes a bulleted list; each bullet has a bold label and its text.
   intro: [
-    'I love tools, and I love people. I always have.',
-    'I started my career in front-end web development and web design, using code to help people find information online. As UX and UI design became more established, I naturally moved into that field, focusing on making digital products easier and more intuitive to use.',
+    'I love ==tools== that make life easier, and I love teaching ==people== how to use them.',
+    'I started my career in front-end web development and web design, using both to help people find information online. As UX and UI design became more established, I naturally moved into that field, focusing on making digital products easier and more intuitive to use.',
     'AI enablement was the next step along that same path. The tools have changed, but my focus remains the same: helping people use technology to make their lives and work easier.',
     'I’ve always enjoyed exploring digital tools and software. I often spend my free time experimenting with technology to see how it can improve efficiency, simplify processes or solve everyday problems.',
     'For small businesses, that means understanding how your team works, identifying where AI can be useful, building solutions around your existing workflows and teaching your staff how to use them independently.',
@@ -136,15 +137,35 @@ export const focusAreas = [
     ],
   },
   {
-    title: 'AI tool development',
-    body: 'I build and test AI tools using real tasks my team handles every day. I work with Claude Cowork, Claude Code and the Claude API through Claude Console to develop solutions that address actual problems. I test and refine these tools before introducing them into daily workflows.',
+    title: 'AI development and integration',
+    body: [
+      'I build and test AI tools using real tasks my team handles every day. I work with Claude Cowork, Claude Code and Claude Console to develop practical solutions that fit existing business workflows.',
+      'I use Model Context Protocol (MCP) and integration platforms like Composio to connect AI with existing business applications and services, including Microsoft 365, Gmail, Asana, Superhuman Docs, AWS, Figma, Adobe, Dropbox, GitHub and web hosting platforms.',
+      'I test and refine these solutions before introducing them into daily workflows, with a focus on reducing manual work and making tools easier for people to use.',
+    ],
+    // Optional table hidden behind a "See the tools I use" link under the text.
+    tools: [
+      { category: 'AI development', items: 'Claude Cowork, Claude Code, Claude Console' },
+      { category: 'AI integration', items: 'MCP, Composio' },
+      { category: 'Productivity and collaboration', items: 'Microsoft 365, Gmail, Asana, Superhuman Docs' },
+      { category: 'Design and creative', items: 'Figma, Adobe' },
+      { category: 'Cloud infrastructure and storage', items: 'AWS, Dropbox, web hosting' },
+      { category: 'Development and version control', items: 'GitHub' },
+    ],
   },
   {
     title: 'Change management',
     body: [
       'Introducing a new tool is only one part of change. I help people understand why a change is needed, prepare for it and make it part of their daily work. I use Prosci’s ADKAR model to identify barriers to adoption and determine what support people need along the way.',
-      'I’m a Prosci Certified Change Practitioner, trained in a class focused on AI adoption.',
     ],
+    // A small badge shown beside a line of text, after the paragraphs above.
+    // Add `link` (for example, a Credly badge page) to make the badge clickable.
+    badge: {
+      image: '/images/prosci-change-practitioner.png',
+      alt: 'Prosci Certified Change Practitioner badge',
+      text: 'I’m a Prosci Certified Change Practitioner, trained in a class focused on AI adoption.',
+      link: 'https://www.credly.com/badges/7be8579d-f363-4326-81c5-023d0e494a58/public_url',
+    },
   },
   {
     title: 'Communications',

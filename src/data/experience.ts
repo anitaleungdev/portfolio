@@ -62,7 +62,7 @@ export const skills = [
   'ChatGPT',
   'Zapier',
   'Asana',
-  'Coda',
+  'Superhuman Docs',
   'Adobe InDesign',
   'Figma',
   'Google Analytics',

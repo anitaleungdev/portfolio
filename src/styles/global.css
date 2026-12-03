@@ -28,6 +28,11 @@
   --c-peach: #f7c79a;
   --on-card: #0a1e2e;
 
+  /* Header logo tile ("al."). Dark mode swaps to a light tile. */
+  --logo-tile: #0a1e2e;
+  --logo-letters: #ffffff;
+  --logo-dot: #9fe8c6;
+
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
   --max: 1280px;
@@ -44,6 +49,9 @@
     --line: #22323e;
     --navy: #050c12;
     --navy-line: #1a2b38;
+    --logo-tile: #e7f0eb;
+    --logo-letters: #0a1e2e;
+    --logo-dot: #2fa877;
     color-scheme: dark;
   }
 }
@@ -55,6 +63,9 @@
   --line: #22323e;
   --navy: #050c12;
   --navy-line: #1a2b38;
+  --logo-tile: #e7f0eb;
+  --logo-letters: #0a1e2e;
+  --logo-dot: #2fa877;
   color-scheme: dark;
 }
 

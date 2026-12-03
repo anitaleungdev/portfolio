@@ -10,7 +10,6 @@ const links = [
   ...(hasSamples ? [{ href: url('/#training'), label: 'Samples' }] : []),
   { href: url('/#focus'), label: 'What I do' },
 ];
-const [first, ...rest] = site.name.split(' ');
 ---
 
 <header class="header">
@@ -18,10 +17,7 @@ const [first, ...rest] = site.name.split(' ');
     <a class="brand" href={url('/')} aria-label={`${site.name}, home`}>
       <!-- Logo: "al." on a navy tile, with a mint period. Matches the browser-tab icon (public/favicon.svg). -->
       <span class="mark" aria-hidden="true">al<span class="dot"></span></span>
-      <span class="name">
-        <span>{first}</span>
-        <span>{rest.join(' ')}</span>
-      </span>
+      <span class="name">{site.name}</span>
     </a>
     <nav aria-label="Main">
       <ul>
@@ -52,42 +48,37 @@ const [first, ...rest] = site.name.split(' ');
     display: flex;
     align-items: center;
     gap: 12px;
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 1.1rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 1.15rem;
     line-height: 1;
-    letter-spacing: 0.01em;
-    text-transform: uppercase;
+    letter-spacing: -0.01em;
     text-decoration: none;
+    white-space: nowrap;
   }
   .mark {
     display: flex;
     align-items: baseline;
     justify-content: center;
     gap: 0.09em;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     padding-top: 0.38em;
     flex: none;
     box-sizing: border-box;
-    border-radius: 9px;
-    background: #0a1e2e;
-    color: #fff;
+    border-radius: 11px;
+    background: var(--logo-tile);
+    color: var(--logo-letters);
     font-family: var(--font-body);
     font-weight: 600;
-    font-size: 21px;
+    font-size: 26px;
     letter-spacing: -0.03em;
-    text-transform: none;
   }
   .dot {
     width: 0.24em;
     height: 0.24em;
     border-radius: 50%;
-    background: var(--c-mint);
-  }
-  .name {
-    display: flex;
-    flex-direction: column;
+    background: var(--logo-dot);
   }
   ul {
     display: flex;
@@ -109,7 +100,7 @@ const [first, ...rest] = site.name.split(' ');
     color: var(--ink);
   }
   @media (max-width: 700px) {
-    ul {
+  ul {
       gap: 16px;
     }
     .plain:nth-child(2),
