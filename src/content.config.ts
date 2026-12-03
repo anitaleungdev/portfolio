@@ -26,6 +26,11 @@ const projects = defineCollection({
     // Optional big number shown on the project card, e.g. '8 hrs', with a short label.
     stat: z.string().optional(),
     statLabel: z.string().optional(),
+    // Optional picture shown when someone hovers the project in "Selected work",
+    // e.g. '/images/wallace.jpg' (the file goes in /public). Without one, a colored
+    // tile with the headline number stands in.
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
     featured: z.boolean().default(false),
     // Lower numbers show first.
     order: z.number().default(100),

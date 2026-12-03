@@ -116,38 +116,43 @@ export const highlights: Highlight[] = [
   },
 ];
 
+// "How I help," in the order Anita works through a project: understand the people,
+// find the slow steps, build and test, then help people adopt it.
+// The numbers (01, 02 ...) are added automatically from the order here.
+// A list of strings shows as separate paragraphs.
 export const focusAreas = [
+  {
+    title: 'Design thinking',
+    body: [
+      'My background in UX/UI design helps me see change from the perspective of the people experiencing it. Before introducing a new tool or process, I take time to understand how people currently work, what frustrates them and where they might struggle.',
+      'I gather feedback through conversations, observations and surveys using tools like SurveyMonkey. This helps me identify what is working, what isn’t and where I need to adjust my approach.',
+    ],
+  },
+  {
+    title: 'Workflow improvement',
+    body: [
+      'I look at how work gets done, identify repetitive or time-consuming steps and determine where AI or automation can help.',
+      'For example, I developed a workflow where Claude pulls articles from Asana and creates the initial newspaper layout, allowing our editors to spend less time on manual formatting and more time on editorial work where a human is needed.',
+    ],
+  },
+  {
+    title: 'AI tool development',
+    body: 'I build and test AI tools using real tasks my team handles every day. I work with Claude Cowork, Claude Code and the Claude API through Claude Console to develop solutions that address actual problems. I test and refine these tools before introducing them into daily workflows.',
+  },
   {
     title: 'Change management',
     body: [
-      'I help people move from understanding why a change is needed to confidently adopting new tools and workflows. I use Prosci’s ADKAR model to identify what people need at each stage of change and provide the right communication, training and support. My goal is not simply to teach people how to use a new tool, but to help them build the confidence and skills to use it independently as part of their daily work.',
+      'Introducing a new tool is only one part of change. I help people understand why a change is needed, prepare for it and make it part of their daily work. I use Prosci’s ADKAR model to identify barriers to adoption and determine what support people need along the way.',
       'I’m a Prosci Certified Change Practitioner, trained in a class focused on AI adoption.',
     ],
   },
   {
-    title: 'Training',
-    body: 'Teaching people to use new tools on their own, through hands-on sessions and written guides. That has included a newspaper layout guide for our editors and training volunteers to help their neighbors log in to a new member portal.',
-  },
-  {
     title: 'Communications',
-    body: 'My experience in communications helps me take complicated information and explain it in a way that makes sense to people. When introducing a change, I think about what people want to know, what concerns they might have and how the change will affect their daily work. I keep people informed throughout the process so they know what to expect and what to do next.',
+    body: 'My experience in communications helps me explain complicated information in a way that makes sense to people. I think about what people need to know, what concerns they might have and how a change will affect their work. I keep people informed throughout the process so they know what to expect and what to do next.',
   },
   {
-    title: 'Design thinking',
-    // A list of strings shows as separate paragraphs.
-    body: [
-      'My background in UX/UI design helps me approach change from the employee’s perspective. When introducing a new tool or process, I look at how people currently work, what they need to do differently, where they might struggle and what support they need to make the transition.',
-      'I apply design thinking throughout the change process by listening to employees, identifying barriers to adoption, testing solutions and making improvements based on feedback. I use meetings, training sessions and tools like SurveyMonkey to assess whether people understand the change, feel confident using new tools and need additional support.',
-      'Rather than expecting people to adapt to technology, I look for ways to make technology and workflows work better for people.',
-    ],
-  },
-  {
-    title: 'Building and testing AI tools',
-    body: 'I build and test AI tools using real tasks my team handles every day. I work with Claude Cowork, Claude Code and the Claude API through Claude Console to develop solutions that fit existing workflows. I focus on making tools practical, reliable and easy for people to use, rather than introducing technology for the sake of it.',
-  },
-  {
-    title: 'Workflow improvement',
-    body: 'Finding the slow, manual steps in how work gets done and fixing them, such as having Claude pull articles from Asana and create the initial newspaper layout, so our editors review and finalize pages instead of formatting them by hand.',
+    title: 'Training',
+    body: 'I teach people how to use new tools through hands-on training, live demonstrations and step-by-step guides. I give people opportunities to practice, ask questions and learn at their own pace. My goal is to help them become comfortable enough to use the tools independently.',
   },
 ];
 

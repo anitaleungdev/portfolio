@@ -1,13 +1,11 @@
 ---
-// The four areas, shown as tall cards across the full width of the page
+// The four areas, in the same order as "How I help" (focusAreas in src/data/site.ts),
+// shown as tall cards across the full width of the page
 // (two by two on tablets, stacked on phones).
 // Each card flips over on hover, like the headshot in the intro: the front shows
 // the title and a drawing in the card's color, the back shows the description.
 // `icon` picks the drawing (see the <svg> blocks below).
 const disciplines = [
-  { title: 'ADKAR and training', icon: 'steps', detail: 'I help people move from understanding why a change is needed to confidently adopting new tools and workflows. I use Prosci’s ADKAR model to identify what people need at each stage of change and provide the right communication, training and support.', color: 'var(--c-mint)' },
-  { title: 'Communications', icon: 'bubbles', detail: 'My experience in communications helps me take complicated information and explain it in a way that makes sense to people. I keep people informed throughout the process so they know what to expect and what to do next.', color: 'var(--c-peach)' },
-  { title: 'AI and technology', icon: 'sparkle', detail: 'I build and test AI tools using real tasks my team handles every day. I work with Claude Cowork, Claude Code and the Claude API through Claude Console to develop solutions that fit existing workflows.', color: 'var(--c-sky)' },
   {
     title: 'Design thinking',
     icon: 'bulb',
@@ -16,13 +14,19 @@ const disciplines = [
       'My background in UX/UI design helps me approach change from the employee’s perspective. Rather than expecting people to adapt to technology, I look for ways to make technology and workflows work better for people.',
     color: 'var(--c-lilac)',
   },
+  { title: 'AI and technology', icon: 'sparkle', detail: 'I build and test AI tools using real tasks my team handles every day. I work with Claude Cowork, Claude Code and the Claude API through Claude Console to develop solutions that fit existing workflows.', color: 'var(--c-sky)' },
+  { title: 'ADKAR and training', icon: 'steps', detail: 'I help people move from understanding why a change is needed to confidently adopting new tools and workflows. I use Prosci’s ADKAR model to identify what people need at each stage of change and provide the right communication, training and support.', color: 'var(--c-mint)' },
+  { title: 'Communications', icon: 'bubbles', detail: 'My experience in communications helps me take complicated information and explain it in a way that makes sense to people. I keep people informed throughout the process so they know what to expect and what to do next.', color: 'var(--c-peach)' },
 ];
 ---
 
 <section id="approach" aria-labelledby="approach-title">
+  <!-- The heading and paragraph follow the page's usual margins; the headline row and the cards run full width. -->
+  <div class="container">
   <div class="lede">
     <h2 id="approach-title">How I approach AI adoption</h2>
     <p>I help teams figure out where AI can make their work easier, then help them put it to use. I look at how people do the work today, what should change and where they’ll need support. My background in UX design and web development also lets me build and test a tool when the team needs one.</p>
+  </div>
   </div>
 
   <div class="panel-head">
@@ -83,13 +87,14 @@ const disciplines = [
 </section>
 
 <style>
-  /* Its own full-width white section (between the mint intro and the navy Work section).
-     The cards run almost edge to edge, with a small margin on each side. */
+  /* Its own white section (between the mint intro and the navy Work section).
+     The heading and paragraph use the page's usual margins; the headline row and
+     the cards run almost edge to edge, with a small margin (--edge) on each side. */
   #approach {
     --edge: clamp(16px, 3vw, 48px);
     background: var(--paper);
     color: var(--ink);
-    padding: clamp(64px, 9vw, 112px) var(--edge);
+    padding-block: clamp(64px, 9vw, 112px);
   }
   .lede {
     max-width: 62ch;
@@ -115,7 +120,7 @@ const disciplines = [
     align-items: flex-end;
     justify-content: space-between;
     gap: 0.75rem 2rem;
-    margin: clamp(3rem, 6vw, 5rem) 0 clamp(1.25rem, 2.5vw, 2rem);
+    margin: clamp(3rem, 6vw, 5rem) var(--edge) clamp(1.25rem, 2.5vw, 2rem);
     padding-bottom: clamp(1rem, 2vw, 1.5rem);
     border-bottom: 1px solid var(--line);
   }
@@ -136,7 +141,7 @@ const disciplines = [
   .areas {
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 0 var(--edge);
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(10px, 1vw, 16px);

@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import AdoptionDiagram from '../components/AdoptionDiagram.astro';
-import ProjectCard from '../components/ProjectCard.astro';
+import ProjectList from '../components/ProjectList.astro';
 import StatChart from '../components/StatChart.astro';
 import { site, focusAreas, highlights, workSamples } from '../data/site';
 import { education, skills } from '../data/experience';
@@ -110,9 +110,7 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
   <section class="band-navy section" id="work">
     <div class="container">
       <h2 class="display">Selected work</h2>
-      <div class="stagger">
-        {projects.map((p, i) => <ProjectCard project={p} index={i} />)}
-      </div>
+      <ProjectList projects={projects} />
       <p class="more"><a class="arrow-link" href={url('/projects/')}>All projects</a></p>
     </div>
   </section>
@@ -421,16 +419,6 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
   }
 
   /* ---------- Work ---------- */
-  .stagger {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 72px 64px;
-    max-width: 1040px;
-    margin: 0 auto;
-  }
-  .stagger > :global(:nth-child(even)) {
-    margin-top: 180px;
-  }
   .more {
     margin: 72px 0 0;
     text-align: center;
@@ -600,12 +588,6 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
       padding: 18px 26px 18px 18px;
       gap: 14px;
     }
-    .stagger {
-      gap: 56px 32px;
-    }
-    .stagger > :global(:nth-child(even)) {
-      margin-top: 120px;
-    }
     .samples {
       grid-template-columns: 1fr 1fr;
     }
@@ -649,15 +631,8 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
       width: 88px;
       height: 88px;
     }
-    .stagger {
-      grid-template-columns: 1fr;
-      gap: 56px;
-    }
     .samples {
       grid-template-columns: 1fr;
-    }
-    .stagger > :global(:nth-child(even)) {
-      margin-top: 0;
     }
     .row {
       grid-template-columns: 40px 1fr;

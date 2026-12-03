@@ -1,0 +1,315 @@
+---
+// "Selected work" as a list of big project titles divided by thin lines,
+// modeled on the Salient "Signal" demo (themenectar.com/salient/signal).
+// Hovering a row fills it in, and that project's picture trails the pointer.
+// The picture stays in the right half of the screen, so it never covers the titles:
+// moving the pointer from the left edge to the right edge slides the picture from
+// the middle of the right half to the right edge.
+// Until a project has a picture (`image` in its front matter), the picture is a
+// placeholder: a tile in the project's color with its headline number.
+import type { CollectionEntry } from 'astro:content';
+import { url } from '../lib/url';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+const colors = ['var(--c-mint)', 'var(--c-coral)', 'var(--c-lilac)', 'var(--c-sky)', 'var(--c-peach)'];
+---
+
+<ul class="work-list" data-work>
+  {
+    projects.map((project, i) => {
+      const { title, categories, year, stat, statLabel, image, imageAlt } = project.data;
+      return (
+        <li>
+          <a class="work-row" href={url(`/projects/${project.id}/`)}>
+            <span class="work-text">
+              {/* Non-breaking hyphens keep words like "55-and-older" on one line. */}
+              <span class="work-title">{title.replaceAll('-', '‑')}</span>
+              <span class="work-tags">
+                {categories.map((c) => <span class="tag">{c}</span>)}
+              </span>
+              <span class="work-meta">
+                {year} · Case study
+                {stat && <span class="work-stat"> · {stat}{statLabel && ` ${statLabel}`}</span>}
+              </span>
+            </span>
+            <span class="work-go" aria-hidden="true">↗</span>
+            <span class="work-img" aria-hidden="true" style={`--tile: ${colors[i % colors.length]}`}>
+              {image ? (
+                <img src={url(image)} alt={imageAlt ?? ''} loading="lazy" />
+              ) : (
+                <span class="placeholder">
+                  {stat && <span class="ph-number">{stat}</span>}
+                  {statLabel && <span class="ph-label">{statLabel}</span>}
+                </span>
+              )}
+            </span>
+          </a>
+        </li>
+      );
+    })
+  }
+</ul>
+
+<script>
+  // Moves the pictures with the pointer, easing behind it (10% of the way each frame,
+  // the same as the demo). Only on wide screens with a mouse or trackpad.
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 1000px)');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const list of document.querySelectorAll<HTMLElement>('[data-work]')) {
+    const pictures = [...list.querySelectorAll<HTMLElement>('.work-img')];
+    let x = 0, y = 0, pointerX = 0, pointerY = 0;
+    let frame = 0;
+
+    // Where the picture should be: across the right half of the screen, and level with the pointer.
+    const target = () => {
+      const w = window.innerWidth;
+      return [0.6 * w + (pointerX / w) * 0.4 * w, pointerY];
+    };
+    const place = () => {
+      for (const p of pictures) p.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    };
+    const step = () => {
+      const [tx, ty] = target();
+      const ease = reduceMotion.matches ? 1 : 0.1;
+      x += (tx - x) * ease;
+      y += (ty - y) * ease;
+      place();
+      frame = list.classList.contains('mouse-over') || Math.abs(tx - x) + Math.abs(ty - y) > 0.5
+        ? requestAnimationFrame(step)
+        : 0;
+    };
+
+    list.addEventListener('pointerenter', (event) => {
+      if (!canHover.matches) return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      // Start where the picture belongs, so it doesn't fly in from somewhere else.
+      [x, y] = target();
+      place();
+      list.classList.add('mouse-over');
+      if (!frame) frame = requestAnimationFrame(step);
+    });
+    list.addEventListener('pointermove', (event) => {
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+    });
+    list.addEventListener('pointerleave', () => list.classList.remove('mouse-over'));
+  }
+</script>
+
+<style>
+  .work-list {
+    --ease: cubic-bezier(0.1, 0.75, 0.5, 1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--navy-line);
+  }
+  li {
+    border-bottom: 1px solid var(--navy-line);
+  }
+  .work-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem 2rem;
+    padding: clamp(22px, 2.6vw, 36px) clamp(12px, 1.5vw, 24px);
+    color: #fff;
+    text-decoration: none;
+    transition: color 0.6s var(--ease);
+  }
+  /* The white fill grows up from the bottom of the row on hover. */
+  .work-row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: 14px;
+    background: #fff;
+    transform: scaleY(0);
+    transform-origin: center bottom;
+    transition: transform 0.6s var(--ease);
+  }
+  .work-text,
+  .work-go {
+    position: relative;
+    z-index: 1;
+  }
+  .work-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    transition: transform 0.6s var(--ease);
+  }
+  .work-title {
+    font-size: clamp(1.5rem, 3.2vw, 2.75rem);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    max-width: 22ch;
+  }
+  .work-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    color: var(--on-navy);
+    transition: color 0.6s var(--ease);
+  }
+  .work-meta {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--navy-muted);
+    transition: color 0.6s var(--ease);
+  }
+  /* The headline number shows in the line under the title only where there's
+     no hover picture (phones, tablets and touch screens). */
+  .work-stat {
+    display: none;
+  }
+  .work-go {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid currentColor;
+    font-size: 1.15rem;
+    transition: transform 0.6s var(--ease), background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* The picture. The script moves it; it's centered on the point the script picks. */
+  .work-img {
+    --w: clamp(220px, 20vw, 320px);
+    position: fixed;
+    top: calc(var(--w) * -0.375);
+    left: calc(var(--w) / -2);
+    z-index: 10;
+    width: var(--w);
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+  .work-img img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 8px;
+    height: 100%;
+    padding: 22px;
+    background: var(--tile);
+    color: var(--on-card);
+  }
+  .ph-number {
+    font-family: var(--font-mono);
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    letter-spacing: -0.06em;
+    line-height: 0.95;
+  }
+  .ph-label {
+    font-size: 0.85rem;
+    line-height: 1.35;
+  }
+
+  /* Hover on wide screens with a mouse: the row fills in white, the title slides right,
+     the arrow slides left, and the row's picture appears (opening out from the middle). */
+  @media (hover: hover) and (pointer: fine) and (min-width: 1000px) {
+    .work-row:hover,
+    .work-row:focus-visible {
+      color: var(--on-card);
+    }
+    .work-row:hover::before,
+    .work-row:focus-visible::before {
+      transform: scaleY(1);
+    }
+    .work-row:hover .work-text,
+    .work-row:focus-visible .work-text {
+      transform: translateX(1rem);
+    }
+    .work-row:hover .work-tags,
+    .work-row:focus-visible .work-tags {
+      color: var(--on-card);
+    }
+    .work-row:hover .work-meta,
+    .work-row:focus-visible .work-meta {
+      color: #4b5b67;
+    }
+    .work-row:hover .work-go,
+    .work-row:focus-visible .work-go {
+      transform: translateX(-1rem);
+      background: var(--on-card);
+      color: #fff;
+    }
+    .work-row:hover .work-img {
+      opacity: 1;
+      transition: none;
+    }
+    .mouse-over .work-img {
+      animation: open-up 0.6s var(--ease) forwards;
+    }
+  }
+  @keyframes open-up {
+    from {
+      clip-path: inset(20% round 14px);
+    }
+    to {
+      clip-path: inset(0 round 14px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .work-row::before {
+      transform: scaleY(1);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .work-row:hover::before,
+    .work-row:focus-visible::before {
+      opacity: 1;
+    }
+    .work-row:hover .work-text,
+    .work-row:focus-visible .work-text,
+    .work-row:hover .work-go,
+    .work-row:focus-visible .work-go {
+      transform: none;
+    }
+    .mouse-over .work-img {
+      animation: none;
+    }
+  }
+
+  /* No hover picture on phones, tablets and touch screens; the number shows under the title. */
+  @media (hover: none), (pointer: coarse), (max-width: 999px) {
+    .work-img {
+      display: none;
+    }
+    .work-stat {
+      display: inline;
+    }
+  }
+  @media (max-width: 560px) {
+    .work-row {
+      gap: 1rem;
+      padding-inline: 0;
+    }
+    .work-go {
+      width: 38px;
+      height: 38px;
+    }
+  }
+</style>
