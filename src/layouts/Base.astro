@@ -16,7 +16,7 @@ interface Props {
   description?: string;
 }
 
-const { title, description = site.intro } = Astro.props;
+const { title, description = site.headline } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · AI adoption and change management`;
 // Google Analytics loads only on the published site, and only once an ID is set in src/data/site.ts.
 const gaId = import.meta.env.PROD ? site.googleAnalyticsId : '';

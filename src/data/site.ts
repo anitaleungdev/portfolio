@@ -1,15 +1,40 @@
 // Edit this file to change your name, headline and links across the whole site.
+export type IntroBlock = string | { list: { label: string; text: string }[] };
+
 export const site = {
   name: 'Anita Leung',
   // Short line shown above your name.
   eyebrow: 'AI adoption · Change management · Training · Communications',
   // Line under your name in the hero.
   headline: 'I help people learn new AI tools and make them part of their work.',
-  intro:
-    'I started in UX/UI design, following the steps customers took and looking for places where I could make things easier. Learning to ask questions and listen closely helped me in hiring, too. When I worked in HR, I used those skills to understand what candidates did well and where their strengths would fit.',
-  communityIntro:
-    'Today I lead communications at The Villages Golf & Country Club, a community for people 55 and older. Part of my job is staying in touch with what’s on residents’ minds. When the same question keeps coming up, I know it’s something we need to explain more clearly.',
   location: 'San Jose, California',
+  // Shown under the headline in the intro. Each text item is one paragraph.
+  // A { list: [...] } item becomes a bulleted list; each bullet has a bold label and its text.
+  intro: [
+    'I love tools, and I love people. I always have.',
+    'I started my career in front-end web development and web design, using code to help people find information online. As UX and UI design became more established, I naturally moved into that field, focusing on making digital products easier and more intuitive to use.',
+    'AI enablement was the next step along that same path. The tools have changed, but my focus remains the same: helping people use technology to make their lives and work easier.',
+    'I’ve always enjoyed exploring digital tools and software. I often spend my free time experimenting with technology to see how it can improve efficiency, simplify processes or solve everyday problems.',
+    'For small businesses, that means understanding how your team works, identifying where AI can be useful, building solutions around your existing workflows and teaching your staff how to use them independently.',
+    'At The Villages Golf and Country Club, I build AI tools for our Communications team and train staff to use them in their daily work. Some of my projects include:',
+    {
+      list: [
+        {
+          label: 'AI editorial assistant',
+          text: 'I built Wallace, an AI assistant that organizes our newspaper’s editorial inbox, creates tasks in Asana for incoming articles and sends confirmation emails to authors.',
+        },
+        {
+          label: 'Newspaper production',
+          text: 'I developed a workflow where Claude pulls articles from Asana and creates the initial newspaper layout, which our editorial team reviews and finalizes.',
+        },
+        {
+          label: 'Website redevelopment',
+          text: 'I rebuilt The Villager Online using Claude Code, incorporating resident feedback to make the newspaper easier to read and navigate.',
+        },
+      ],
+    },
+    'Beyond building tools, I also lead training sessions, develop user guides and create instructional presentations. I want people to understand the tools they’re using, feel comfortable with them and eventually be able to use them without my help.',
+  ] as IntroBlock[],
   // Headshot shown next to your name in the intro. The file lives in /public. Leave as '' to hide it.
   photo: '/images/anita-leung.jpg',
   // Cartoon version that flips into view when someone hovers over the headshot. Leave as '' to turn it off.
@@ -94,7 +119,10 @@ export const highlights: Highlight[] = [
 export const focusAreas = [
   {
     title: 'Change management',
-    body: 'Planning how to introduce a change and bring people along with it. I use Prosci’s ADKAR model to think through what people need at each step: knowing why something is changing, wanting to take part, learning how, being able to do it on their own and sticking with it. I’m a Prosci Certified Change Practitioner, trained in a class focused on AI adoption.',
+    body: [
+      'I help people move from understanding why a change is needed to confidently adopting new tools and workflows. I use Prosci’s ADKAR model to identify what people need at each stage of change and provide the right communication, training and support. My goal is not simply to teach people how to use a new tool, but to help them build the confidence and skills to use it independently as part of their daily work.',
+      'I’m a Prosci Certified Change Practitioner, trained in a class focused on AI adoption.',
+    ],
   },
   {
     title: 'Training',
@@ -102,19 +130,24 @@ export const focusAreas = [
   },
   {
     title: 'Communications',
-    body: 'I look for the questions people still have about a change. Then I explain what’s changing, why it matters to them and what they need to know to make a decision.',
+    body: 'My experience in communications helps me take complicated information and explain it in a way that makes sense to people. When introducing a change, I think about what people want to know, what concerns they might have and how the change will affect their daily work. I keep people informed throughout the process so they know what to expect and what to do next.',
   },
   {
-    title: 'User experience design',
-    body: 'I started in front-end web development and then moved into UX and UI design. A website has to make sense on its own, because no one is there to explain it, and people who are confused stop using it. I learned to follow each step of a customer’s journey, find where people get stuck and keep improving the design based on what they tell me. I bring the same focus to change management, which asks similar questions: Do people understand what’s changing, and can they do it on their own?',
+    title: 'Design thinking',
+    // A list of strings shows as separate paragraphs.
+    body: [
+      'My background in UX/UI design helps me approach change from the employee’s perspective. When introducing a new tool or process, I look at how people currently work, what they need to do differently, where they might struggle and what support they need to make the transition.',
+      'I apply design thinking throughout the change process by listening to employees, identifying barriers to adoption, testing solutions and making improvements based on feedback. I use meetings, training sessions and tools like SurveyMonkey to assess whether people understand the change, feel confident using new tools and need additional support.',
+      'Rather than expecting people to adapt to technology, I look for ways to make technology and workflows work better for people.',
+    ],
   },
   {
     title: 'Building and testing AI tools',
-    body: 'I use Claude to build tools for specific tasks. For our newspaper, I used actual submissions to refine how Wallace handles conflicting dates and when it should flag a question for an editor.',
+    body: 'I build and test AI tools using real tasks my team handles every day. I work with Claude Cowork, Claude Code and the Claude API through Claude Console to develop solutions that fit existing workflows. I focus on making tools practical, reliable and easy for people to use, rather than introducing technology for the sake of it.',
   },
   {
     title: 'Workflow improvement',
-    body: 'Finding the slow, manual steps in how work gets done and fixing them, such as connecting Asana to Adobe InDesign so pages no longer have to be formatted by hand.',
+    body: 'Finding the slow, manual steps in how work gets done and fixing them, such as having Claude pull articles from Asana and create the initial newspaper layout, so our editors review and finalize pages instead of formatting them by hand.',
   },
 ];
 
