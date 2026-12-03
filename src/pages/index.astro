@@ -4,13 +4,9 @@ import Base from '../layouts/Base.astro';
 import AdoptionDiagram from '../components/AdoptionDiagram.astro';
 import ProjectList from '../components/ProjectList.astro';
 import StatChart from '../components/StatChart.astro';
-import { site, focusAreas, highlights, workSamples } from '../data/site';
+import { site, focusAreas, highlights } from '../data/site';
 import { education, skills } from '../data/experience';
 import { url } from '../lib/url';
-
-// Drafts show only while working on the site locally, never on the live site.
-const samples = workSamples.filter((t) => import.meta.env.DEV || !t.draft);
-const sampleColors = ['var(--c-lilac)', 'var(--c-sky)', 'var(--c-peach)', 'var(--c-coral)', 'var(--c-mint)'];
 
 const projects = (await getCollection('projects', ({ data }) => !data.draft))
   .filter((p) => p.data.featured)
@@ -118,37 +114,6 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
       <p class="more"><a class="arrow-link" href={url('/projects/')}>All projects</a></p>
     </div>
   </section>
-
-  <!-- Work samples -->
-  {
-    samples.length > 0 && (
-      <section class="section" id="training">
-        <div class="container">
-          <h2 class="display">Work samples</h2>
-          <ul class="samples">
-            {samples.map((t, i) => {
-              const href = t.link || (t.file ? url(`/training/${t.file}`) : undefined);
-              const Inner = href ? 'a' : 'div';
-              return (
-                <li class="sample" id={t.id} style={`--card: ${sampleColors[i % sampleColors.length]}`}>
-                  <Inner class="sample-inner" href={href}>
-                    <span class="sample-kind">
-                      {t.kind}
-                      {t.length && t.length !== 'TODO' && <span> · {t.length}</span>}
-                      {t.draft && <span class="sample-draft">Draft</span>}
-                    </span>
-                    <h3 class="sample-title">{t.title}</h3>
-                    <p class="sample-desc">{t.description}</p>
-                    {href && <span class="arrow-link sample-go">{t.linkLabel ?? (t.kind === 'Video' ? 'Watch' : 'Open')}</span>}
-                  </Inner>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </section>
-    )
-  }
 
   <!-- What I do: divider rows -->
   <section class="section" id="focus">
@@ -476,66 +441,6 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
     color: #fff;
   }
 
-  /* ---------- Work samples ---------- */
-  .samples {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-  .sample:only-child { grid-column: 1 / -1; max-width: 44rem; }
-  .sample {
-    border-radius: var(--radius);
-    background: var(--card);
-    color: var(--on-card);
-  }
-  .sample-inner {
-    height: 100%;
-    padding: 26px 24px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    color: inherit;
-    text-decoration: none;
-    border-radius: inherit;
-    transition: transform 0.25s ease;
-  }
-  a.sample-inner:hover {
-    transform: translateY(-6px);
-  }
-  .sample-kind {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    display: flex;
-    gap: 6px;
-    align-items: center;
-  }
-  .sample-draft {
-    margin-left: auto;
-    padding: 2px 8px;
-    border: 1px dashed currentColor;
-    border-radius: 999px;
-  }
-  .sample-title {
-    margin: 0;
-    font-size: 1.3rem;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-  }
-  .sample-desc {
-    margin: 0;
-    font-size: 0.92rem;
-    line-height: 1.45;
-  }
-  .sample-go {
-    margin-top: auto;
-    padding-top: 8px;
-  }
-
   /* ---------- How I help ---------- */
   .rows {
     list-style: none;
@@ -721,9 +626,6 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
       padding: 18px 26px 18px 18px;
       gap: 14px;
     }
-    .samples {
-      grid-template-columns: 1fr 1fr;
-    }
   }
   @media (max-width: 700px) {
     .hero {
@@ -762,9 +664,6 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
     .who-photo {
       width: 88px;
       height: 88px;
-    }
-    .samples {
-      grid-template-columns: 1fr;
     }
     .row {
       grid-template-columns: 40px 1fr;

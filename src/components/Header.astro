@@ -1,13 +1,10 @@
 ---
-import { site, workSamples } from '../data/site';
+import { site } from '../data/site';
 import { url } from '../lib/url';
 
-// The Samples link appears once there's a sample to show (drafts count only on your computer).
-const hasSamples = workSamples.some((t) => import.meta.env.DEV || !t.draft);
 const links = [
   { href: url('/#experience'), label: 'About' },
   { href: url('/#work'), label: 'Work' },
-  ...(hasSamples ? [{ href: url('/#training'), label: 'Samples' }] : []),
   { href: url('/#focus'), label: 'What I do' },
 ];
 ---
