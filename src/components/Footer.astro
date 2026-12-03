@@ -5,7 +5,7 @@ import { url } from '../lib/url';
 const year = new Date().getFullYear();
 
 const contactLinks = [
-  site.email && { href: `mailto:${site.email}`, text: 'Email' },
+  site.email && { href: `mailto:${site.email}`, text: site.email },
   site.linkedin && { href: site.linkedin, text: 'LinkedIn' },
   site.github && { href: site.github, text: 'GitHub' },
 ].filter(Boolean) as { href: string; text: string }[];
