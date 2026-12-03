@@ -10,6 +10,8 @@ outcomes:
   - "Every author who submits through the editorial inbox gets a confirmation email"
 stat: "8 hrs"
 statLabel: "saved in a typical week"
+image: "/images/projects/wallace.jpg"
+imageAlt: "Wallace’s profile picture: a friendly cartoon character in a newsboy cap with a pencil behind one ear"
 featured: true
 order: 1
 ---

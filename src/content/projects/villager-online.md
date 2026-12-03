@@ -10,6 +10,8 @@ outcomes:
   - "72% of those who rated how easy it was to find content said it was easy"
 stat: "67%"
 statLabel: "of those who rated the beta were satisfied or very satisfied"
+image: "/images/projects/villager-online.jpg"
+imageAlt: "The Villager Online on a phone, showing an article in the reading window, with text size, Print and Copy link controls at the top and a Listen button"
 featured: true
 order: 2
 ---

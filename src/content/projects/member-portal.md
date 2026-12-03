@@ -11,6 +11,8 @@ outcomes:
 stat: "65%→34%"
 statLabel: "residents who hadn't been able to log in, within three months"
 featured: true
+image: "/images/projects/member-portal.jpg"
+imageAlt: "The Member Portal home page, with the menu across the top and round buttons for Calendar of Events, Gate Access, Tee Times, Dining Reservation, Work Order Request and My Statements over a photo of the golf course"
 order: 0
 ---
 
