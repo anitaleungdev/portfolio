@@ -56,6 +56,15 @@
         "npx astro build --outDir /private/tmp/claude-501/s/441840808851/scratchpad/dist && python3 -m http.server ${PORT:-4337} --bind 127.0.0.1 --directory /private/tmp/claude-501/s/441840808851/scratchpad/dist"
       ],
       "port": 4337
+    },
+    {
+      "name": "portfolio-marker",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "npx astro build --outDir /private/tmp/claude-501/s/524720049345/scratchpad/dist && python3 -m http.server ${PORT:-4339} --bind 127.0.0.1 --directory /private/tmp/claude-501/s/524720049345/scratchpad/dist"
+      ],
+      "port": 4339
     }
   ]
 }

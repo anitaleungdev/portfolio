@@ -41,7 +41,7 @@ export const site = {
   // Cartoon version that flips into view when someone hovers over the headshot. Leave as '' to turn it off.
   photoHover: '/images/anita-leung-cartoon.jpg', // made with Nano Banana Pro from the headshot
   // Leave a value as '' to hide that link.
-  email: '', // TODO: add the address you want public
+  email: 'anita@anitaleung.com',
   linkedin: 'https://www.linkedin.com/in/anita-leung',
   github: '', // hidden until there are public repos to show: 'https://github.com/anitaleungdev'
   // Put your resume PDF in /public and set the file name here, e.g. 'Anita-Leung-Resume.pdf'.
@@ -49,8 +49,8 @@ export const site = {
   // Google Analytics "Measurement ID" (looks like 'G-XXXXXXXXXX'). Leave as '' to turn analytics off.
   // It only runs on the published site, so your own previews aren't counted.
   googleAnalyticsId: 'G-K337DVE0MB',
-  // The giant words at the top of the home page. Keep them short.
-  tagline: ['Learn', 'Train', 'Change'],
+  // The giant line at the top of the home page. Keep it short; it shows exactly as typed here.
+  tagline: 'Making AI work for people.',
   // Shown in the black "let's talk" footer on every page.
   contactLine:
     'If you’d like to talk about AI adoption, change management or communications, I’d love to hear from you.',

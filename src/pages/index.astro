@@ -20,7 +20,8 @@ const projects = (await getCollection('projects', ({ data }) => !data.draft))
 const marked = (text: string) => text.split('==').map((part, i) => ({ part, mark: i % 2 === 1 }));
 
 // Used to size the giant tagline so it always fits on one line.
-const taglineChars = site.tagline.join('.').length + 1;
+const taglineChars = site.tagline.length;
+const taglineWords = site.tagline.split(' ');
 const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--c-coral)', 'var(--c-sky)'];
 ---
 
@@ -57,7 +58,7 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
       </ul>
       <h1 class="display tagline" style={`--chars: ${taglineChars}`}>
         <span class="sr-only">{site.name}: </span>
-        {site.tagline.map((w) => <span class="word">{w}.</span>)}
+        {taglineWords.map((w, i) => <>{i > 0 && ' '}<span class="word">{w}</span></>)}
       </h1>
     </div>
   </section>
@@ -243,7 +244,8 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
   /* ---------- Hero ---------- */
   .hero {
     position: relative;
-    padding: 56px 0 0;
+    /* Bottom padding is the space between the tagline and the mint band. */
+    padding: 56px 0 clamp(40px, 6vw, 88px);
     overflow: hidden;
   }
   .plus {
@@ -329,6 +331,7 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
     /* Fits the words on one line at any screen width. */
     font-size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / (var(--chars) * 0.56));
     white-space: nowrap;
+    text-transform: none;
   }
   .word {
     display: inline-block;
@@ -732,13 +735,12 @@ const cardColors = ['var(--c-peach)', 'var(--c-lilac)', 'var(--c-mint)', 'var(--
     .fan-label {
       font-size: 0.8rem;
     }
+    /* Phones: the words wrap onto a few balanced lines. */
     .tagline {
       font-size: 17vw;
       white-space: normal;
-      line-height: 0.92;
-    }
-    .word {
-      display: block;
+      text-wrap: balance;
+      line-height: 1.02;
     }
     .intro {
       padding-top: calc(72px + var(--slant));
